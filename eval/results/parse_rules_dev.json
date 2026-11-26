@@ -1,0 +1,77 @@
+{
+  "engine": "rules",
+  "set": "dev",
+  "cases": 30,
+  "fields_checked": 112,
+  "fields_correct": 112,
+  "questions_correct": 30,
+  "cases_fully_correct": 30,
+  "errors_caught_by_question": 0,
+  "silent_errors": 0,
+  "median_latency_ms": 71,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "per_field": {
+    "main": [
+      14,
+      14
+    ],
+    "start": [
+      21,
+      21
+    ],
+    "end": [
+      11,
+      11
+    ],
+    "prep": [
+      16,
+      16
+    ],
+    "deadline": [
+      3,
+      3
+    ],
+    "rehearsal": [
+      8,
+      8
+    ],
+    "rmins": [
+      4,
+      4
+    ],
+    "rwith": [
+      5,
+      5
+    ],
+    "rday": [
+      2,
+      2
+    ],
+    "reminder": [
+      9,
+      9
+    ],
+    "rto": [
+      5,
+      5
+    ],
+    "lead": [
+      5,
+      5
+    ],
+    "attendees": [
+      5,
+      5
+    ],
+    "docs": [
+      3,
+      3
+    ],
+    "slides": [
+      1,
+      1
+    ]
+  },
+  "misses": []
+}

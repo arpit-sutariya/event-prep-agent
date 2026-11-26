@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Prep Agent</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><div class="grid"></div></div>
+
+  <header class="top">
+    <div class="brand"><span class="orb"></span>Event Prep <b>Agent</b></div>
+    <button class="hbtn glow" id="drawer-toggle">Schedule <span class="badge" id="attn-count" hidden></span></button>
+  </header>
+
+  <main class="chat empty" id="chat">
+    <div class="thread" id="thread"></div>
+    <div class="composer-wrap">
+      <div class="quick" id="quick"></div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Tell me what you're preparing for…" autocomplete="off"></textarea>
+        <button type="submit" class="send" id="send" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="tabs" id="dtabs">
+        <button data-dtab="next" class="on">Up next</button>
+        <button data-dtab="calendar">Calendar</button>
+        <button data-dtab="plans">Plans</button>
+        <button data-dtab="inbox">Inbox</button>
+      </div>
+      <button class="x" id="drawer-x" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="dbody"></div>
+    <div class="drawer-foot">
+      <div class="clock">
+        <span class="lbl">🕒</span><span id="now" title="Sandbox time"></span>
+        <div class="seg">
+          <button data-adv="60" title="Advance the sandbox clock one hour">+1h</button>
+          <button data-adv="1440" title="Advance the sandbox clock one day">+1d</button>
+          <button id="next" title="Jump to the next scheduled item">Next ›</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="hbtn" id="sim-toggle">Simulate <span class="badge" id="fault-count" hidden></span></button>
+        <div class="menu" id="sim-menu" hidden>
+          <div class="menu-h">Calendar changes <span>for the current plan</span></div>
+          <button id="conflict"><b>Add a conflicting meeting</b><span>Someone books over the plan's next block</span></button>
+          <button id="move"><b>Move the event</b><span>The main event moves to another day</span></button>
+          <div class="menu-h">Failures <span>trigger on the next matching step</span></div>
+          <button data-fault="crash_after_event_created"><b>Crash during booking</b><span>Server dies right after creating an event</span></button>
+          <button data-fault="crash_after_email_accepted"><b>Crash after email is accepted</b><span>Server dies right after the mail server accepts</span></button>
+          <button data-fault="lose_email_response"><b>Lose email response</b><span>Email is sent but the reply never arrives</span></button>
+          <button id="restart"><b>Restart server now</b><span>Kill the process; it comes back on its own</span></button>
+          <div class="armed" id="faults" hidden></div>
+          <div class="menu-sep"></div>
+          <button id="reset" class="danger"><b>Reset everything</b><span>Sandbox back to Monday morning, chat cleared</span></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="restarting" id="restarting" hidden><span class="spin"></span>Server restarting… reconnecting</div>
+  <div class="modal" id="modal" hidden><div class="modal-card"><button class="x" id="modal-x" aria-label="Close">×</button><div id="modal-body"></div></div></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
